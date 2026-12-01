@@ -9,65 +9,34 @@ The app controls the route, access, layout, styles and success state. Fillo
 controls the form schema, validation, uploads, responses, versions, exports and
 delivery.
 
-## Start
+## Work on the app
 
-1. Read `README.md`.
-2. Read `src/IntakeForm.tsx`.
-3. Run `npm install`.
-4. Run `npm run build`.
-5. Run `npm run dev`.
-6. Remove the Fillo key and check Preview mode.
-7. For Fillo work, run `npx @usefillo/cli@latest skill install`.
-8. Follow the installed `build-with-fillo` skill.
+Read `README.md` and `src/IntakeForm.tsx`. Run `npm install`, `npm run build`
+and `npm run dev`. Keep accessible native controls, keyboard behavior and the
+existing layout. Maintain light and dark styling.
 
-## Files
+With `VITE_FILLO_FORM_ID` empty the app must preview `starter-form.json`
+without sending answers or files. With a published form ID it must fetch that
+definition and submit to it. Keep account and storage credentials out of the
+client. Verify preview and live behavior independently.
 
-- `src/IntakeForm.tsx`: form schema and connected or preview state.
-- `src/main.tsx`: page layout and instructions for the client.
-- `src/styles.css`: page styles and Fillo form styles.
-- `index.html`: page metadata and the Vite entry point.
+## Work on the form
 
-## IDs to keep
+Use the existing authorized connection to the target project. If you need a
+connection, run `npx @usefillo/cli@latest login --headless` and share the
+approval link.
 
-- Form ID: `vite-client-intake`
-- Field IDs: `name`, `email`, `outcome`, `target-date`, `documents`
+Check storage readiness before publishing. For client files, select a durable
+destination. If provider authorization is needed, give the owner the setup
+link and keep the file field.
 
-Keep these IDs after the first response. Fillo uses the field IDs as stored
-answer keys. You can change labels and help text.
+For a new form, push `starter-form.json` and set `VITE_FILLO_FORM_ID`
+to the returned published `formId`. For later edits, pull that ID, keep the
+base revision and field IDs, then push the requested change. A routine push
+publishes directly. If it returns `requiresReview`, read the combined draft
+and publish its exact fingerprint through the same connection when the request
+covers those changes. On a conflict, pull again and reconcile.
 
-## Rules
-
-- Keep the form in the client page. Do not replace it with an iframe or another
-  upload page.
-- Keep Preview mode. It must show the form without sending answers or files.
-- Check `canPublishFileFields` before you add or change a file field. Use Fillo
-  bootstrap, `npx @usefillo/cli@latest whoami --json`, or
-  `npx @usefillo/cli@latest storage status --json`.
-- Do not remove the file field because storage needs a person to connect it.
-- Do not put an `fsk_` key, storage credential, identity secret, webhook secret,
-  login token or provider URL in browser code or committed files.
-- Do not add another upload API. Fillo creates an upload session. The browser
-  sends the file to the storage provider. Fillo records the completed file
-  reference.
-- Put field conditions in the form schema. Do not change the schema for each
-  visitor.
-- Keep labels, errors, focus, disabled states and keyboard controls accessible.
-- Keep the page and `FilloForm` on automatic colour schemes. Define complete
-  light and dark tokens instead of forcing one scheme to hide a mismatch.
-- Do not add analytics, a state library or unrelated portal features.
-
-## Checks
-
-- `npm run build` passes.
-- Preview mode shows the fields and a disabled file field.
-- Preview mode does not send a response.
-- The desktop and mobile pages do not overflow.
-- Light and dark system settings render matching page and form controls.
-- With a key, Fillo stages or loads the form according to the workspace sync
-  setting.
-- Connect your own storage before a production upload test.
-- Submit one test response. Find its file reference in Fillo.
-
-When you finish, report the build result. State the next action in Fillo:
-connect storage, publish the form or check the response. Do not report private
-workspace URLs.
+Preserve `name`, `email`, `outcome`, `target-date` and `documents` when editing the sample questions.
+Verify a fictional submission and its file reference when authorized.
+Run the production build and check desktop and mobile layouts.

@@ -1,0 +1,58 @@
+{
+  "id": "vite-client-intake",
+  "schema": {
+    "version": 1,
+    "title": "Tell us about your project",
+    "description": "Tell us what you need, when you need it and which files will help us prepare.",
+    "pages": [
+      {
+        "id": "intake",
+        "blocks": [
+          {
+            "id": "name",
+            "kind": "short_text",
+            "label": "Your name",
+            "required": true
+          },
+          {
+            "id": "email",
+            "kind": "email",
+            "label": "Work email",
+            "required": true
+          },
+          {
+            "id": "outcome",
+            "kind": "long_text",
+            "label": "What result do you need?",
+            "required": true
+          },
+          {
+            "id": "target-date",
+            "kind": "date",
+            "label": "Target date"
+          },
+          {
+            "id": "documents",
+            "kind": "file_upload",
+            "label": "Brief or reference file (PDF, PNG or JPG)",
+            "description": "Demo only. Do not upload private or sensitive files.",
+            "accept": [
+              ".pdf",
+              ".png",
+              ".jpg",
+              ".jpeg"
+            ],
+            "maxFiles": 1,
+            "maxFileSizeMb": 1
+          }
+        ]
+      }
+    ],
+    "settings": {
+      "submitLabel": "Send project details",
+      "trust": {
+        "challenge": "turnstile"
+      }
+    }
+  }
+}
